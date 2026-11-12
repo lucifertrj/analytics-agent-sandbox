@@ -29,7 +29,7 @@ schema = pl.DataFrame(
         "unique": [df[c].n_unique() for c in df.columns],
     }
 )
-st.dataframe(schema, use_container_width=True, hide_index=True)
+st.dataframe(schema, width="stretch", hide_index=True)
 st.caption(f"{df.height:,} rows × {df.width} columns")
 
 st.divider()
@@ -57,7 +57,7 @@ if filter_col != "(none)" and picked is not None:
     view = view.filter(pl.col(filter_col).is_in(picked))
 view = view.sort(sort_col, descending=descending)
 
-st.dataframe(view, use_container_width=True, hide_index=True)
+st.dataframe(view, width="stretch", hide_index=True)
 st.caption(f"Showing {view.height:,} of {df.height:,} rows")
 
 st.divider()

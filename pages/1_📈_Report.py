@@ -76,7 +76,7 @@ with left2:
     tp = top_products(df, 5)
     st.dataframe(
         tp.with_columns(pl.col("revenue").round(2)),
-        use_container_width=True,
+        width="stretch",
         hide_index=True,
     )
 
@@ -85,7 +85,7 @@ with right2:
     reps = rep_leaderboard(df)
     st.dataframe(
         reps.with_columns(pl.col("revenue").round(2)),
-        use_container_width=True,
+        width="stretch",
         hide_index=True,
     )
 
