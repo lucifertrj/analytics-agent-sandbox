@@ -114,6 +114,47 @@ def create_polars_tools():
     return [execute_polars_code]
 
 
+def create_bigquery_tools():
+    """
+    Create the BigQuery data-analytics tool as a Google ADK callable function.
+
+    A single tool: the agent writes Standard SQL and BigQuery does the compute.
+    Backed by ``bq.run_query`` (read-only guard + maximum_bytes_billed).
+    """
+    import bq
+
+    def run_bigquery_sql(sql: str) -> str:
+        """
+        Run a read-only BigQuery Standard SQL query and return the result as text.
+
+        Only SELECT / WITH queries are allowed. The sales data is in the table
+        referenced in the system prompt. Example:
+            SELECT category, SUM(total_revenue) AS revenue
+            FROM `project.dataset.table`
+            GROUP BY category
+            ORDER BY revenue DESC
+        """
+        return bq.run_query(sql)
+
+    return [run_bigquery_sql]
+
+
+def create_tools():
+    """Return the agent's tools for the active ``config.DATA_BACKEND``."""
+    if config.DATA_BACKEND == "bigquery":
+        return create_bigquery_tools()
+    return create_polars_tools()
+
+
+def get_data_context(csv_path: Optional[str] = None) -> str:
+    """Schema/preview text for the active backend (used by the Streamlit UI)."""
+    if config.DATA_BACKEND == "bigquery":
+        import bq
+
+        return bq.schema_context()
+    return get_csv_context(csv_path)
+
+
 if __name__ == "__main__":
     # Test the tools
     print("Testing get_csv_context:")

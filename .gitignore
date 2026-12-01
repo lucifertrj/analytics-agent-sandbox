@@ -218,3 +218,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Terraform
+#   Keep infra/.terraform.lock.hcl in version control for reproducible provider
+#   versions; ignore the provider cache and all local state (which can contain
+#   resource metadata and secrets).
+infra/.terraform/
+infra/*.tfstate
+infra/*.tfstate.*

@@ -1,7 +1,7 @@
 import streamlit as st
 from app import create_agent, run_query_with_trace
 from nav import render_nav
-from tool import get_csv_context
+from tool import get_data_context
 
 from dotenv import load_dotenv
 load_dotenv()
@@ -50,7 +50,7 @@ def main():
         st.header("📁 Data Preview")
         if st.button("Show Data Context"):
             with st.spinner("Loading data context..."):
-                st.code(get_csv_context(), language="text")
+                st.code(get_data_context(), language="text")
 
         st.divider()
         st.header("💡 Example Questions")

@@ -4,13 +4,13 @@ from google.adk.agents import Agent
 from google.adk.runners import Runner
 from google.adk.sessions import InMemorySessionService
 from google.genai import types
-from tool import create_polars_tools
+from tool import create_tools
 import config
 
 from dotenv import load_dotenv
 load_dotenv()
 
-SYSTEM_PROMPT = """You are a data analytics agent for a sales dataset. Answer with numbers you computed, never estimates.
+POLARS_SYSTEM_PROMPT = """You are a data analytics agent for a sales dataset. Answer with numbers you computed, never estimates.
 
 Tool:
 - execute_polars_code: runs Python with `pl` (Polars 2.0) and `csv_path` predefined. Only printed output comes back.
@@ -33,18 +33,49 @@ If the code fails, read the error, fix it, and retry. Stop after 3 attempts and 
 Answer format: the direct answer first, with the key numbers. Then at most 2 short observations. Mention nulls or filters that changed the result.
 """
 
+BIGQUERY_SYSTEM_PROMPT = f"""You are a data analytics agent for a sales dataset. Answer with numbers you computed, never estimates.
+
+Tool:
+- run_bigquery_sql: runs a read-only BigQuery Standard SQL query and returns the result as text. Only SELECT / WITH queries are allowed.
+
+The data is in this BigQuery table (always backtick-quote it):
+  `{config.BQ_TABLE_FQN}`
+
+Columns:
+- date (DATE), product (STRING), category (STRING), region (STRING),
+  quantity (INT64), unit_price (FLOAT64), total_revenue (FLOAT64),
+  customer_id (STRING), sales_rep (STRING)
+
+How to write the SQL:
+1. Use BigQuery Standard SQL (not Polars, not pandas). Reference only the columns the question needs.
+2. Aggregate in SQL (SUM, COUNT, AVG, COUNT(DISTINCT ...)); don't pull raw rows to compute by hand.
+3. Sort explicitly with ORDER BY when order matters — result order is otherwise unspecified.
+4. Keep output small: aggregate or add LIMIT. Never select the whole table.
+5. For monthly trends, use FORMAT_DATE('%Y-%m', date) AS month and GROUP BY month ORDER BY month.
+6. total_revenue is already quantity * unit_price per row; SUM it directly for revenue.
+
+If the query errors, read the message, fix the SQL, and retry. Stop after 3 attempts and say what blocked you.
+
+Answer format: the direct answer first, with the key numbers. Then at most 2 short observations. Mention nulls or filters that changed the result.
+"""
+
 APP_NAME = "polars_sales_analytics"
 USER_ID = "local_user"
 MODEL = config.LLM_MODEL
 
 
 def create_agent() -> Agent:
-    """Create and configure the data analytics agent."""
+    """Create and configure the data analytics agent for the active backend."""
+    instruction = (
+        BIGQUERY_SYSTEM_PROMPT
+        if config.DATA_BACKEND == "bigquery"
+        else POLARS_SYSTEM_PROMPT
+    )
     agent = Agent(
         name="sales_analytics_agent",
         model=MODEL,
-        instruction=SYSTEM_PROMPT,
-        tools=create_polars_tools(),
+        instruction=instruction,
+        tools=create_tools(),
     )
     return agent
 

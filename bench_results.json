@@ -1,0 +1,248 @@
+{
+  "polars": [
+    {
+      "backend": "polars",
+      "question": "total_revenue",
+      "run": 1,
+      "correct": false,
+      "tool_calls": 0,
+      "llm_turns": 0,
+      "tool_latency_s": 0.0,
+      "total_latency_s": 0.0,
+      "error": "ValueError: No API key was provided. Please pass a valid API key. Learn how to create an API key at https://ai.google.dev/gemini-api/docs/api-key."
+    },
+    {
+      "backend": "polars",
+      "question": "revenue_by_category",
+      "run": 1,
+      "correct": false,
+      "tool_calls": 0,
+      "llm_turns": 0,
+      "tool_latency_s": 0.0,
+      "total_latency_s": 0.0,
+      "error": "ValueError: No API key was provided. Please pass a valid API key. Learn how to create an API key at https://ai.google.dev/gemini-api/docs/api-key."
+    },
+    {
+      "backend": "polars",
+      "question": "revenue_by_region",
+      "run": 1,
+      "correct": false,
+      "tool_calls": 0,
+      "llm_turns": 0,
+      "tool_latency_s": 0.0,
+      "total_latency_s": 0.0,
+      "error": "ValueError: No API key was provided. Please pass a valid API key. Learn how to create an API key at https://ai.google.dev/gemini-api/docs/api-key."
+    },
+    {
+      "backend": "polars",
+      "question": "top_product",
+      "run": 1,
+      "correct": false,
+      "tool_calls": 0,
+      "llm_turns": 0,
+      "tool_latency_s": 0.0,
+      "total_latency_s": 0.0,
+      "error": "ValueError: No API key was provided. Please pass a valid API key. Learn how to create an API key at https://ai.google.dev/gemini-api/docs/api-key."
+    },
+    {
+      "backend": "polars",
+      "question": "top_5_products",
+      "run": 1,
+      "correct": false,
+      "tool_calls": 0,
+      "llm_turns": 0,
+      "tool_latency_s": 0.0,
+      "total_latency_s": 0.0,
+      "error": "ValueError: No API key was provided. Please pass a valid API key. Learn how to create an API key at https://ai.google.dev/gemini-api/docs/api-key."
+    },
+    {
+      "backend": "polars",
+      "question": "best_sales_rep",
+      "run": 1,
+      "correct": false,
+      "tool_calls": 0,
+      "llm_turns": 0,
+      "tool_latency_s": 0.0,
+      "total_latency_s": 0.0,
+      "error": "ValueError: No API key was provided. Please pass a valid API key. Learn how to create an API key at https://ai.google.dev/gemini-api/docs/api-key."
+    },
+    {
+      "backend": "polars",
+      "question": "units_sold",
+      "run": 1,
+      "correct": false,
+      "tool_calls": 0,
+      "llm_turns": 0,
+      "tool_latency_s": 0.0,
+      "total_latency_s": 0.0,
+      "error": "ValueError: No API key was provided. Please pass a valid API key. Learn how to create an API key at https://ai.google.dev/gemini-api/docs/api-key."
+    },
+    {
+      "backend": "polars",
+      "question": "avg_order_value",
+      "run": 1,
+      "correct": false,
+      "tool_calls": 0,
+      "llm_turns": 0,
+      "tool_latency_s": 0.0,
+      "total_latency_s": 0.0,
+      "error": "ValueError: No API key was provided. Please pass a valid API key. Learn how to create an API key at https://ai.google.dev/gemini-api/docs/api-key."
+    },
+    {
+      "backend": "polars",
+      "question": "unique_customers",
+      "run": 1,
+      "correct": false,
+      "tool_calls": 0,
+      "llm_turns": 0,
+      "tool_latency_s": 0.0,
+      "total_latency_s": 0.0,
+      "error": "ValueError: No API key was provided. Please pass a valid API key. Learn how to create an API key at https://ai.google.dev/gemini-api/docs/api-key."
+    },
+    {
+      "backend": "polars",
+      "question": "monthly_trend",
+      "run": 1,
+      "correct": false,
+      "tool_calls": 0,
+      "llm_turns": 0,
+      "tool_latency_s": 0.0,
+      "total_latency_s": 0.0,
+      "error": "ValueError: No API key was provided. Please pass a valid API key. Learn how to create an API key at https://ai.google.dev/gemini-api/docs/api-key."
+    }
+  ],
+  "bigquery": [
+    {
+      "backend": "bigquery",
+      "question": "total_revenue",
+      "run": 1,
+      "correct": false,
+      "tool_calls": 0,
+      "llm_turns": 0,
+      "tool_latency_s": 0.0,
+      "total_latency_s": 0.0,
+      "error": "ValueError: No API key was provided. Please pass a valid API key. Learn how to create an API key at https://ai.google.dev/gemini-api/docs/api-key."
+    },
+    {
+      "backend": "bigquery",
+      "question": "revenue_by_category",
+      "run": 1,
+      "correct": false,
+      "tool_calls": 0,
+      "llm_turns": 0,
+      "tool_latency_s": 0.0,
+      "total_latency_s": 0.0,
+      "error": "ValueError: No API key was provided. Please pass a valid API key. Learn how to create an API key at https://ai.google.dev/gemini-api/docs/api-key."
+    },
+    {
+      "backend": "bigquery",
+      "question": "revenue_by_region",
+      "run": 1,
+      "correct": false,
+      "tool_calls": 0,
+      "llm_turns": 0,
+      "tool_latency_s": 0.0,
+      "total_latency_s": 0.0,
+      "error": "ValueError: No API key was provided. Please pass a valid API key. Learn how to create an API key at https://ai.google.dev/gemini-api/docs/api-key."
+    },
+    {
+      "backend": "bigquery",
+      "question": "top_product",
+      "run": 1,
+      "correct": false,
+      "tool_calls": 0,
+      "llm_turns": 0,
+      "tool_latency_s": 0.0,
+      "total_latency_s": 0.0,
+      "error": "ValueError: No API key was provided. Please pass a valid API key. Learn how to create an API key at https://ai.google.dev/gemini-api/docs/api-key."
+    },
+    {
+      "backend": "bigquery",
+      "question": "top_5_products",
+      "run": 1,
+      "correct": false,
+      "tool_calls": 0,
+      "llm_turns": 0,
+      "tool_latency_s": 0.0,
+      "total_latency_s": 0.0,
+      "error": "ValueError: No API key was provided. Please pass a valid API key. Learn how to create an API key at https://ai.google.dev/gemini-api/docs/api-key."
+    },
+    {
+      "backend": "bigquery",
+      "question": "best_sales_rep",
+      "run": 1,
+      "correct": false,
+      "tool_calls": 0,
+      "llm_turns": 0,
+      "tool_latency_s": 0.0,
+      "total_latency_s": 0.0,
+      "error": "ValueError: No API key was provided. Please pass a valid API key. Learn how to create an API key at https://ai.google.dev/gemini-api/docs/api-key."
+    },
+    {
+      "backend": "bigquery",
+      "question": "units_sold",
+      "run": 1,
+      "correct": false,
+      "tool_calls": 0,
+      "llm_turns": 0,
+      "tool_latency_s": 0.0,
+      "total_latency_s": 0.0,
+      "error": "ValueError: No API key was provided. Please pass a valid API key. Learn how to create an API key at https://ai.google.dev/gemini-api/docs/api-key."
+    },
+    {
+      "backend": "bigquery",
+      "question": "avg_order_value",
+      "run": 1,
+      "correct": false,
+      "tool_calls": 0,
+      "llm_turns": 0,
+      "tool_latency_s": 0.0,
+      "total_latency_s": 0.0,
+      "error": "ValueError: No API key was provided. Please pass a valid API key. Learn how to create an API key at https://ai.google.dev/gemini-api/docs/api-key."
+    },
+    {
+      "backend": "bigquery",
+      "question": "unique_customers",
+      "run": 1,
+      "correct": false,
+      "tool_calls": 0,
+      "llm_turns": 0,
+      "tool_latency_s": 0.0,
+      "total_latency_s": 0.0,
+      "error": "ValueError: No API key was provided. Please pass a valid API key. Learn how to create an API key at https://ai.google.dev/gemini-api/docs/api-key."
+    },
+    {
+      "backend": "bigquery",
+      "question": "monthly_trend",
+      "run": 1,
+      "correct": false,
+      "tool_calls": 0,
+      "llm_turns": 0,
+      "tool_latency_s": 0.0,
+      "total_latency_s": 0.0,
+      "error": "ValueError: No API key was provided. Please pass a valid API key. Learn how to create an API key at https://ai.google.dev/gemini-api/docs/api-key."
+    }
+  ],
+  "summary": {
+    "polars": {
+      "backend": "polars",
+      "runs": 10,
+      "errors": 10,
+      "correct_rate": 0.0,
+      "avg_tool_calls": 0.0,
+      "avg_llm_turns": 0.0,
+      "avg_tool_latency_s": 0.0,
+      "avg_total_latency_s": 0.0
+    },
+    "bigquery": {
+      "backend": "bigquery",
+      "runs": 10,
+      "errors": 10,
+      "correct_rate": 0.0,
+      "avg_tool_calls": 0.0,
+      "avg_llm_turns": 0.0,
+      "avg_tool_latency_s": 0.0,
+      "avg_total_latency_s": 0.0
+    }
+  }
+}
